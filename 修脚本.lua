@@ -19870,9 +19870,9 @@ local trainSpeedSection = __g("A", "锻炼速度")
 __g("A", "锻炼速度"):AddLabel({ Text = "默认已开最高速：每一帧触发一次" })
 __g("A", "锻炼速度"):AddLabel({ Text = "服务器拦得太狠就把间隔往下调一点点" })
 __g("A", "锻炼速度"):AddSlider('c0', {
-	Text = "锻炼间隔（秒，0 = 最高速）",
+	Text = "锻炼间隔（秒，0.001 = 最高速）",
 	Default = 0,
-	Min = 0,
+	Min = 0.001,
 	Max = 0.5,
 	Rounding = 2,
 	Callback = function(Value)
