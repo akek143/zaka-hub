@@ -19882,9 +19882,9 @@ __g("A", "锻炼速度"):AddSlider('c0', {
 
 local otherSection = __g("A", "自动训练")
 
-__g("A", "自动训练"):AddLabel({ Text = "曼" })
-__g("A", "自动训练"):AddLabel({ Text = "冰冰冰" })
-__g("A", "自动训练（原地）"):AddLabel({ Text =  冰冰冰" })
+__g("A", "自动训练"):AddLabel({ Text = "" })
+__g("A", "自动训练"):AddLabel({ Text = "" })
+__g("A", "自动训练"):AddLabel({ Text = "" })
 
 __g("A", "自动训练"):AddToggle('c2', {
     Text = "自动锻炼全部",
@@ -20080,6 +20080,141 @@ __g("A", "不防打可移动自动训练"):AddToggle('c7', {
     end
 })
 
+__g("A", "不防打可移动自动训练"):AddToggle('c8', {
+    Text = "自动俯卧撑",
+    Default = false,
+    Callback = function(state)
+        getgenv().AutoPushups=state
+        spawn(function()
+            while getgenv().AutoPushups do
+                pcall(function()
+                    local char=game.Players.LocalPlayer.Character
+                    if not char then wait(0.2)
+                    else
+                        for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+                            if v.ClassName=="Tool" and v.Name=="Pushups" then
+                                v.Parent=char
+                                game:GetService("Players").LocalPlayer.muscleEvent:FireServer("rep")
+                                __trainStep()
+                                v.Parent=game.Players.LocalPlayer.Backpack
+                            end
+                        end
+                    end
+                end)
+                __trainStep()
+            end
+            if not getgenv().AutoPushups then
+                for i,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+                    if v:IsA("Tool") and v.Name=="Pushups" then
+                        v.Parent=game.Players.LocalPlayer.Backpack
+                    end
+                end
+            end
+        end)
+    end
+})
+
+__g("A", "不防打可移动自动训练"):AddToggle('c9', {
+    Text = "自动仰卧起坐",
+    Default = false,
+    Callback = function(state)
+        getgenv().AutoSitups=state
+        spawn(function()
+            while getgenv().AutoSitups do
+                pcall(function()
+                    local char=game.Players.LocalPlayer.Character
+                    if not char then wait(0.2)
+                    else
+                        for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+                            if v.ClassName=="Tool" and v.Name=="Situps" then
+                                v.Parent=char
+                                game:GetService("Players").LocalPlayer.muscleEvent:FireServer("rep")
+                                __trainStep()
+                                v.Parent=game.Players.LocalPlayer.Backpack
+                            end
+                        end
+                    end
+                end)
+                __trainStep()
+            end
+            if not getgenv().AutoSitups then
+                for i,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+                    if v:IsA("Tool") and v.Name=="Situps" then
+                        v.Parent=game.Players.LocalPlayer.Backpack
+                    end
+                end
+            end
+        end)
+    end
+})
+
+__g("A", "不防打可移动自动训练"):AddToggle('c10', {
+    Text = "自动倒立",
+    Default = false,
+    Callback = function(state)
+        getgenv().AutoHandstands=state
+        spawn(function()
+            while getgenv().AutoHandstands do
+                pcall(function()
+                    local char=game.Players.LocalPlayer.Character
+                    if not char then wait(0.2)
+                    else
+                        for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+                            if v.ClassName=="Tool" and v.Name=="Handstands" then
+                                v.Parent=char
+                                game:GetService("Players").LocalPlayer.muscleEvent:FireServer("rep")
+                                __trainStep()
+                                v.Parent=game.Players.LocalPlayer.Backpack
+                            end
+                        end
+                    end
+                end)
+                __trainStep()
+            end
+            if not getgenv().AutoHandstands then
+                for i,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+                    if v:IsA("Tool") and v.Name=="Handstands" then
+                        v.Parent=game.Players.LocalPlayer.Backpack
+                    end
+                end
+            end
+        end)
+    end
+})
+
+__g("A", "不防打可移动自动训练"):AddToggle('c11', {
+    Text = "自动锻炼全部",
+    Default = false,
+    Callback = function(state)
+        getgenv().AutoAllTrain=state
+        spawn(function()
+            while getgenv().AutoAllTrain do
+                pcall(function()
+                    local char=game.Players.LocalPlayer.Character
+                    if not char then wait(0.2)
+                    else
+                        for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+                            if v.ClassName=="Tool" and (v.Name=="Weight" or v.Name=="Handstands" or v.Name=="Pushups" or v.Name=="Situps") then
+                                v.Parent=char
+                                game:GetService("Players").LocalPlayer.muscleEvent:FireServer("rep")
+                                __trainStep()
+                                v.Parent=game.Players.LocalPlayer.Backpack
+                            end
+                        end
+                    end
+                end)
+                __trainStep()
+            end
+            if not getgenv().AutoAllTrain then
+                for i,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+                    if v:IsA("Tool") and (v.Name=="Weight" or v.Name=="Handstands" or v.Name=="Pushups" or v.Name=="Situps") then
+                        v.Parent=game.Players.LocalPlayer.Backpack
+                    end
+                end
+            end
+        end)
+    end
+})
 
 local rockSection = __g("B", "石头对照表")
 
