@@ -1,9 +1,9 @@
 --==============================================================================
---  修脚本 v2.5 · 全游戏自动
+--  修脚本 v2.6 · 全游戏自动
 --==============================================================================
 
-local VERSION = "v2.4"
-local BUILD   = "2026-11-29"
+local VERSION = "v2.6"
+local BUILD   = "2026-12-01"
 
 local Players = game:GetService("Players")
 local UIS = game:GetService("UserInputService")
@@ -19880,32 +19880,22 @@ __g("A", "锻炼速度"):AddSlider('c0', {
 	end
 })
 
-local otherSection = __g("A", "防打自动训练")
+local otherSection = __g("A", "自动训练")
 
-__g("A", "防打自动训练"):AddLabel({ Text = "关于防打自动锻炼" })
-__g("A", "防打自动训练"):AddLabel({ Text = "死亡后不会继续" })
-__g("A", "防打自动训练"):AddLabel({ Text = "因为继续会失去道具" })
-__g("A", "防打自动训练"):AddLabel({ Text = "所以我就没弄" })
-__g("A", "防打自动训练"):AddLabel({ Text = "我建议的是不防打和安全点循环传送即可" })
+__g("A", "自动训练"):AddLabel({ Text = "曼" })
+__g("A", "自动训练"):AddLabel({ Text = "冰冰冰" })
+__g("A", "自动训练（原地）"):AddLabel({ Text =  冰冰冰" })
 
-__g("A", "防打自动训练"):AddToggle('c2', {
+__g("A", "自动训练"):AddToggle('c2', {
     Text = "自动锻炼全部",
     Default = false,
     Callback = function(state)
         getgenv().AutoTrainTriple = state
-        local oldPos = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
-        local part = Instance.new('Part', workspace)
-        part.Size = Vector3.new(500, 20, 530.1)
-        part.Position = Vector3.new(0, 100000, 133.15)
-        part.CanCollide = true
-        part.Anchored = true
         while getgenv().AutoTrainTriple do
             local char = game.Players.LocalPlayer.Character
             if not char then wait(0.2) continue end
-            local root = char:FindFirstChild("HumanoidRootPart")
             local hum = char:FindFirstChildOfClass("Humanoid")
             local ev = game:GetService("Players").LocalPlayer:FindFirstChild("muscleEvent")
-            if root then root.CFrame = part.CFrame + Vector3.new(0, 50, 0) end
             local names = {"Handstands", "Situps", "Pushups", "Weight"}
             for i, v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
                 if v.ClassName == "Tool" and table.find(names, v.Name) then
@@ -19923,32 +19913,22 @@ __g("A", "防打自动训练"):AddToggle('c2', {
             end
             __trainStep()
         end
-        part:Destroy()
         local char = game.Players.LocalPlayer.Character
         if char then
-            char.HumanoidRootPart.CFrame = oldPos
             char:WaitForChild("Humanoid"):UnequipTools()
         end
     end
 })
 
-__g("A", "防打自动训练"):AddToggle('c3', {
+__g("A", "自动训练"):AddToggle('c3', {
     Text = "自动举哑铃",
     Default = false,
     Callback = function(state)
         getgenv().AutoWeight = state
-        local oldPos = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
-        local part = Instance.new('Part', workspace)
-        part.Size = Vector3.new(500, 20, 530.1)
-        part.Position = Vector3.new(0, 100000, 133.15)
-        part.CanCollide = true
-        part.Anchored = true
         while getgenv().AutoWeight do
             local char = game.Players.LocalPlayer.Character
             if not char then wait(0.2) continue end
-            local root = char:FindFirstChild("HumanoidRootPart")
             local ev = game:GetService("Players").LocalPlayer:FindFirstChild("muscleEvent")
-            if root then root.CFrame = part.CFrame + Vector3.new(0, 50, 0) end
             for i, v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
                 if v.ClassName == "Tool" and v.Name == "Weight" then
                     v.Parent = char
@@ -19964,32 +19944,22 @@ __g("A", "防打自动训练"):AddToggle('c3', {
             if ready and ev then ev:FireServer("rep") end
             __trainStep()
         end
-        part:Destroy()
         local char = game.Players.LocalPlayer.Character
         if char then
-            char.HumanoidRootPart.CFrame = oldPos
             char:WaitForChild("Humanoid"):UnequipTools()
         end
     end
 })
 
-__g("A", "防打自动训练"):AddToggle('c4', {
+__g("A", "自动训练"):AddToggle('c4', {
     Text = "自动俯卧撑",
     Default = false,
     Callback = function(state)
         getgenv().AutoPushup = state
-        local oldPos = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
-        local part = Instance.new('Part', workspace)
-        part.Size = Vector3.new(500, 20, 530.1)
-        part.Position = Vector3.new(0, 100000, 133.15)
-        part.CanCollide = true
-        part.Anchored = true
         while getgenv().AutoPushup do
             local char = game.Players.LocalPlayer.Character
             if not char then wait(0.2) continue end
-            local root = char:FindFirstChild("HumanoidRootPart")
             local ev = game:GetService("Players").LocalPlayer:FindFirstChild("muscleEvent")
-            if root then root.CFrame = part.CFrame + Vector3.new(0, 50, 0) end
             for i, v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
                 if v.ClassName == "Tool" and v.Name == "Pushups" then
                     v.Parent = char
@@ -20005,32 +19975,22 @@ __g("A", "防打自动训练"):AddToggle('c4', {
             if ready and ev then ev:FireServer("rep") end
             __trainStep()
         end
-        part:Destroy()
         local char = game.Players.LocalPlayer.Character
         if char then
-            char.HumanoidRootPart.CFrame = oldPos
             char:WaitForChild("Humanoid"):UnequipTools()
         end
     end
 })
 
-__g("A", "防打自动训练"):AddToggle('c5', {
+__g("A", "自动训练"):AddToggle('c5', {
     Text = "自动仰卧起坐",
     Default = false,
     Callback = function(state)
         getgenv().AutoSitup = state
-        local oldPos = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
-        local part = Instance.new('Part', workspace)
-        part.Size = Vector3.new(500, 20, 530.1)
-        part.Position = Vector3.new(0, 100000, 133.15)
-        part.CanCollide = true
-        part.Anchored = true
         while getgenv().AutoSitup do
             local char = game.Players.LocalPlayer.Character
             if not char then wait(0.2) continue end
-            local root = char:FindFirstChild("HumanoidRootPart")
             local ev = game:GetService("Players").LocalPlayer:FindFirstChild("muscleEvent")
-            if root then root.CFrame = part.CFrame + Vector3.new(0, 50, 0) end
             for i, v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
                 if v.ClassName == "Tool" and v.Name == "Situps" then
                     v.Parent = char
@@ -20046,32 +20006,22 @@ __g("A", "防打自动训练"):AddToggle('c5', {
             if ready and ev then ev:FireServer("rep") end
             __trainStep()
         end
-        part:Destroy()
         local char = game.Players.LocalPlayer.Character
         if char then
-            char.HumanoidRootPart.CFrame = oldPos
             char:WaitForChild("Humanoid"):UnequipTools()
         end
     end
 })
 
-__g("A", "防打自动训练"):AddToggle('c6', {
+__g("A", "自动训练"):AddToggle('c6', {
     Text = "自动倒立",
     Default = false,
     Callback = function(state)
         getgenv().AutoHandstand = state
-        local oldPos = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
-        local part = Instance.new('Part', workspace)
-        part.Size = Vector3.new(500, 20, 530.1)
-        part.Position = Vector3.new(0, 100000, 133.15)
-        part.CanCollide = true
-        part.Anchored = true
         while getgenv().AutoHandstand do
             local char = game.Players.LocalPlayer.Character
             if not char then wait(0.2) continue end
-            local root = char:FindFirstChild("HumanoidRootPart")
             local ev = game:GetService("Players").LocalPlayer:FindFirstChild("muscleEvent")
-            if root then root.CFrame = part.CFrame + Vector3.new(0, 50, 0) end
             for i, v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
                 if v.ClassName == "Tool" and v.Name == "Handstands" then
                     v.Parent = char
@@ -20087,10 +20037,8 @@ __g("A", "防打自动训练"):AddToggle('c6', {
             if ready and ev then ev:FireServer("rep") end
             __trainStep()
         end
-        part:Destroy()
         local char = game.Players.LocalPlayer.Character
         if char then
-            char.HumanoidRootPart.CFrame = oldPos
             char:WaitForChild("Humanoid"):UnequipTools()
         end
     end
@@ -20132,141 +20080,6 @@ __g("A", "不防打可移动自动训练"):AddToggle('c7', {
     end
 })
 
-__g("A", "不防打可移动自动训练"):AddToggle('c8', {
-    Text = "自动俯卧撑",
-    Default = false,
-    Callback = function(state)
-        getgenv().AutoPushups=state
-        spawn(function()
-            while getgenv().AutoPushups do
-                pcall(function()
-                    local char=game.Players.LocalPlayer.Character
-                    if not char then wait(0.2)
-                    else
-                        for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
-                            if v.ClassName=="Tool" and v.Name=="Pushups" then
-                                v.Parent=char
-                                game:GetService("Players").LocalPlayer.muscleEvent:FireServer("rep")
-                                __trainStep()
-                                v.Parent=game.Players.LocalPlayer.Backpack
-                            end
-                        end
-                    end
-                end)
-                __trainStep()
-            end
-            if not getgenv().AutoPushups then
-                for i,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
-                    if v:IsA("Tool") and v.Name=="Pushups" then
-                        v.Parent=game.Players.LocalPlayer.Backpack
-                    end
-                end
-            end
-        end)
-    end
-})
-
-__g("A", "不防打可移动自动训练"):AddToggle('c9', {
-    Text = "自动仰卧起坐",
-    Default = false,
-    Callback = function(state)
-        getgenv().AutoSitups=state
-        spawn(function()
-            while getgenv().AutoSitups do
-                pcall(function()
-                    local char=game.Players.LocalPlayer.Character
-                    if not char then wait(0.2)
-                    else
-                        for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
-                            if v.ClassName=="Tool" and v.Name=="Situps" then
-                                v.Parent=char
-                                game:GetService("Players").LocalPlayer.muscleEvent:FireServer("rep")
-                                __trainStep()
-                                v.Parent=game.Players.LocalPlayer.Backpack
-                            end
-                        end
-                    end
-                end)
-                __trainStep()
-            end
-            if not getgenv().AutoSitups then
-                for i,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
-                    if v:IsA("Tool") and v.Name=="Situps" then
-                        v.Parent=game.Players.LocalPlayer.Backpack
-                    end
-                end
-            end
-        end)
-    end
-})
-
-__g("A", "不防打可移动自动训练"):AddToggle('c10', {
-    Text = "自动倒立",
-    Default = false,
-    Callback = function(state)
-        getgenv().AutoHandstands=state
-        spawn(function()
-            while getgenv().AutoHandstands do
-                pcall(function()
-                    local char=game.Players.LocalPlayer.Character
-                    if not char then wait(0.2)
-                    else
-                        for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
-                            if v.ClassName=="Tool" and v.Name=="Handstands" then
-                                v.Parent=char
-                                game:GetService("Players").LocalPlayer.muscleEvent:FireServer("rep")
-                                __trainStep()
-                                v.Parent=game.Players.LocalPlayer.Backpack
-                            end
-                        end
-                    end
-                end)
-                __trainStep()
-            end
-            if not getgenv().AutoHandstands then
-                for i,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
-                    if v:IsA("Tool") and v.Name=="Handstands" then
-                        v.Parent=game.Players.LocalPlayer.Backpack
-                    end
-                end
-            end
-        end)
-    end
-})
-
-__g("A", "不防打可移动自动训练"):AddToggle('c11', {
-    Text = "自动锻炼全部",
-    Default = false,
-    Callback = function(state)
-        getgenv().AutoAllTrain=state
-        spawn(function()
-            while getgenv().AutoAllTrain do
-                pcall(function()
-                    local char=game.Players.LocalPlayer.Character
-                    if not char then wait(0.2)
-                    else
-                        for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
-                            if v.ClassName=="Tool" and (v.Name=="Weight" or v.Name=="Handstands" or v.Name=="Pushups" or v.Name=="Situps") then
-                                v.Parent=char
-                                game:GetService("Players").LocalPlayer.muscleEvent:FireServer("rep")
-                                __trainStep()
-                                v.Parent=game.Players.LocalPlayer.Backpack
-                            end
-                        end
-                    end
-                end)
-                __trainStep()
-            end
-            if not getgenv().AutoAllTrain then
-                for i,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
-                    if v:IsA("Tool") and (v.Name=="Weight" or v.Name=="Handstands" or v.Name=="Pushups" or v.Name=="Situps") then
-                        v.Parent=game.Players.LocalPlayer.Backpack
-                    end
-                end
-            end
-        end)
-    end
-})
 
 local rockSection = __g("B", "石头对照表")
 
