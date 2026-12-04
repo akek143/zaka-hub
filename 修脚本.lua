@@ -19882,9 +19882,7 @@ __g("A", "锻炼速度"):AddSlider('c0', {
 
 local otherSection = __g("A", "自动训练")
 
-__g("A", "自动训练"):AddLabel({ Text = "" })
-__g("A", "自动训练"):AddLabel({ Text = "" })
-__g("A", "自动训练"):AddLabel({ Text = "" })
+__g("A", "自动训练"):AddLabel({ Text = "冰冰冰" })
 
 __g("A", "自动训练"):AddToggle('c2', {
     Text = "自动锻炼全部",
