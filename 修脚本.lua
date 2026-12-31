@@ -1,5 +1,5 @@
 --==============================================================================
---  修脚本 v2.6 · 全游戏自动
+--  修脚本 v2.6
 --==============================================================================
 
 local VERSION = "v2.6"
@@ -19824,7 +19824,7 @@ do
 	local g = __g("N", "公告")
 	g:AddLabel({ Text = "制作不易不喜勿喷" })
 	g:AddLabel({ Text = "由于作者要上学 所以每星期更一次" })
-	g:AddLabel({ Text = "上次更新间2026年12月1日" })
+	g:AddLabel({ Text = "上次更新时间2026年12月31日" })
     g:AddLabel({ Text = "脚本创建时间:2026年11月28日" })
 end
 
@@ -20247,6 +20247,11 @@ local AutoStates = {
     RK5M = false,
     JungleRock10M = false
 }
+
+pcall(function()
+    local e = (getgenv and getgenv()) or _G
+    e.__PLStoneStates = AutoStates
+end)
 
 __g("B", "远程打石头v1"):AddDropdown('c12', {
     Text = "选择石头", 
@@ -22617,6 +22622,33 @@ __g("J", "移动"):AddToggle('c77', {
     end
 })
 
+__g("J", "常用功能"):AddDivider()
+
+__g("J", "常用功能"):AddButton({
+    Text = "销毁UI",
+    Callback = function()
+        pcall(function()
+            if Library and type(Library.Unload) == "function" then
+                Library:Unload()
+            end
+        end)
+        pcall(function()
+            local env = (getgenv and getgenv()) or _G
+            if env and env.XIU and type(env.XIU.shutdown) == "function" then
+                local done = false
+                pcall(function()
+                    if type(env.XIU.isShutdown) == "function" then
+                        done = env.XIU.isShutdown() == true
+                    end
+                end)
+                if not done then
+                    env.XIU.shutdown()
+                end
+            end
+        end)
+    end
+})
+
 __g("K", "包类与训练"):AddButton({
     Text = "解锁全部通行证",
     Callback = function()
@@ -22688,6 +22720,42 @@ Window:OnUnload(function()
 			env[n] = nil
 		end)
 	end
+
+	-- 模块内部的开关也一起关掉，销毁 UI / 切模块后不会还有循环在跑
+	pcall(function()
+		local st = env.__PLStoneStates
+		if type(st) == "table" then
+			for k in pairs(st) do
+				if type(st[k]) == "boolean" then st[k] = false end
+			end
+		end
+	end)
+	pcall(function()
+		if type(AutoStates) == "table" then
+			for k, v in pairs(AutoStates) do
+				if type(v) == "boolean" then AutoStates[k] = false end
+			end
+			for _, key in ipairs({"AutoKillReportLoops", "AutoKillReportLoops2", "AutoKillReportLoops3", "AutoKillReportLoops4"}) do
+				local list = AutoStates[key]
+				if type(list) == "table" then
+					for _, c in pairs(list) do
+						pcall(function()
+							if typeof(c) == "RBXScriptConnection" then c:Disconnect() end
+						end)
+					end
+					AutoStates[key] = {}
+				end
+			end
+		end
+	end)
+	pcall(function()
+		Interstellar.autobirth = false
+		Interstellar.AutoOpen = false
+		Interstellar.EvolveDark = false
+		Interstellar.EvolveMuscle = false
+		Interstellar.EvolveNeon = false
+	end)
+	pcall(function() autoBuyPet = false end)
 end)
 ]======],
 }
@@ -80651,10 +80719,30 @@ function Shutdown.run(silent)
 	ShutdownFlag.done = true
 
 	-- 模块窗口的屏幕容器（卸载前先记下来，卸载后对象就没了）
-	local winGui = nil
+	local winGuis = {}
+	local seenGui = {}
+	local function rememberGui(obj)
+		if not obj then return end
+		local sg = nil
+		pcall(function()
+			if obj:IsA("ScreenGui") then
+				sg = obj
+			else
+				sg = obj:FindFirstAncestorWhichIsA("ScreenGui")
+			end
+		end)
+		if sg and not seenGui[sg] then
+			seenGui[sg] = true
+			winGuis[#winGuis + 1] = sg
+		end
+	end
 	pcall(function()
-		if Win and Win.main then
-			winGui = Win.main:FindFirstAncestorWhichIsA("ScreenGui")
+		if Win then
+			rememberGui(Win.main)
+			rememberGui(Win.base)
+			rememberGui(Win.menu)
+			rememberGui(Win.chrome)
+			rememberGui(Win.world)
 		end
 	end)
 
@@ -80704,11 +80792,11 @@ function Shutdown.run(silent)
 	end)
 
 	pcall(function()
-		if winGui then winGui:Destroy() end
-	end)
-	pcall(function()
 		if Win then Win.Unload() end
 	end)
+	for _, sg in ipairs(winGuis) do
+		pcall(function() sg:Destroy() end)
+	end
 
 	pcall(Loader.restoreChar)
 	pcall(function() MB.reset() end)
